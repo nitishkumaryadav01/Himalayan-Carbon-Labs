@@ -1,9 +1,9 @@
 # Himalayan Carbon Labs
 
 
-A satellite-based MRV dashboard designed to help Uttarakhand's farmers and Van Panchayats. 
+A satellite-based Measurement Reporting & Verification Platform designed to help Uttarakhand's farmers and Van Panchayats carbon credit. 
 
-We built this solve a real problem: measuring forest biomass is expensive, but our open-source stack makes it accessible for rural communities.
+We are building this solve a real problem: measuring forest carbon credit biomass is expensive, but our open-source stack makes it accessible for rural communities.
 
 
 ##  What's inside?
