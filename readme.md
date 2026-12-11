@@ -1,6 +1,6 @@
 # Himalayan Carbon Labs
 
-**An AI-assisted, satellite-based Measurement, Reporting & Verification (MRV) platform that helps Van Panchayats and farmers in Uttarakhand measure forest carbon, prove it, and take it to the carbon market.**
+**An AI-Powered, satellite-based Measurement, Reporting & Verification (MRV) platform that helps Van Panchayats and farmers in Uttarakhand measure forest carbon, prove it, and take it to the carbon market.**
 
 Pilot region: **Uttarkashi District, Uttarakhand, India**
 Status: **Early prototype (MVP).** The dashboard, map, estimator and report generator work today. The AI and satellite pipeline described below is the roadmap, and each section says clearly what is built and what is planned.
