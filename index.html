@@ -4,272 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Himalayan Carbon Labs — Forest Carbon Measurement in Uttarakhand</title>
-
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link rel="Javascript" href="script.js">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
 <header class="site-header">
-    <div class="wrap header-inner">
-        <a class="brand" href="#home">
-            <span class="brand-mark">HCL</span>
-            <span class="brand-text">
-                <strong>Himalayan Carbon Labs</strong>
-                <small>Forest carbon, measured on the ground</small>
-            </span>
-        </a>
-        <nav class="site-nav">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#calculator">Calculator</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <a href="#report" class="btn btn-primary btn-sm">Request a report</a>
-    </div>
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">HCL</span>
+      <span class="brand-text"><strong>Himalayan Carbon Labs</strong><small>Forest carbon, measured on the ground</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="#home">Home</a><a href="#map-section">Map</a><a href="#calculator">Estimator</a><a href="#reports">Report</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a href="#reports" class="btn btn-primary btn-sm">View report</a>
+  </div>
 </header>
 
-<!-- ============ HERO ============ -->
 <section id="home" class="hero">
-    <div class="wrap hero-grid">
-        <div>
-            <p class="eyebrow">Uttarkashi District · Uttarakhand, India</p>
-            <h1>Measuring forest carbon in the Western Himalaya.</h1>
-            <p class="lede">
-                We combine satellite observation with plot-level field data to estimate
-                biomass and soil carbon across the temperate and alpine forests of
-                Uttarkashi. The result is a transparent, verifiable baseline that
-                communities and project developers can take to the carbon market.
-            </p>
-            <div class="hero-actions">
-                <a href="#calculator" class="btn btn-primary">Estimate carbon</a>
-                <a href="#about" class="btn btn-ghost">How we work</a>
-            </div>
-        </div>
-
-        <aside class="note-card">
-            <h3>Field note</h3>
-            <div class="note-row"><span>Pilot area</span><span>Uttarkashi, 100 ha</span></div>
-            <div class="note-row"><span>Imagery</span><span>Sentinel-2 SR, 10 m</span></div>
-            <div class="note-row"><span>Forest type</span><span>Oak &amp; deodar, mixed broadleaf</span></div>
-            <div class="note-row"><span>Elevation band</span><span>1,150 – 3,600 m</span></div>
-            <div class="note-row"><span>Last updated</span><span>March 2025</span></div>
-        </aside>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Uttarkashi District · Uttarakhand, India</p>
+      <h1>Measuring forest carbon in the Western Himalaya.</h1>
+      <p class="lede">We combine satellite observation with plot-level field data to estimate biomass and soil carbon across the temperate and alpine forests of Uttarkashi. The result is a transparent, verifiable baseline that communities and project developers can take to the carbon market.</p>
+      <div class="hero-actions">
+        <a href="#calculator" class="btn btn-primary">Estimate carbon</a>
+        <a href="#reports" class="btn btn-ghost">Read the sample report</a>
+      </div>
     </div>
+    <aside class="note-card">
+      <h3>Field note</h3>
+      <div class="note-row"><span>Pilot area</span><span>Uttarkashi, 100 ha</span></div>
+      <div class="note-row"><span>Imagery</span><span>Sentinel-2 SR, 10 m</span></div>
+      <div class="note-row"><span>Forest type</span><span>Oak &amp; deodar, mixed broadleaf</span></div>
+      <div class="note-row"><span>Elevation band</span><span>1,150 – 3,600 m</span></div>
+      <div class="note-row"><span>Last updated</span><span>March 2025</span></div>
+    </aside>
+  </div>
 </section>
 
-<!-- ============ DASHBOARD (PDF SOURCE) ============ -->
-<section id="dashboard-section" style="padding-top:56px">
-    <div class="wrap">
-        <div id="dashboard-content">
-
-            <div class="section-head">
-                <h2>Project dashboard</h2>
-                <p id="report-region">Uttarkashi District, Uttarakhand, India</p>
-            </div>
-
-            <!-- Stats -->
-            <div class="stats" style="margin-bottom:20px">
-                <div class="card stat">
-                    <h3>Total area mapped</h3>
-                    <p id="area-display">100 Hectares</p>
-                </div>
-                <div class="card stat">
-                    <h3>generated</h3>
-                    <p id="credit-display">50 tCO2e</p>
-                </div>
-                <div class="card stat">
-                    <h3>Estimated revenue</h3>
-                    <p id="revenue-display" class="accent"></p>
-                </div>
-            </div>
-
-            <!-- Map + chart -->
-            <div class="split">
-                <div class="card panel">
-                    <h3>Pilot area — Uttarkashi</h3>
-                    <p class="panel-sub">District boundary and mapped project extent</p>
-                    <div id="map"></div>
-                    <p class="caption">
-                        Basemap © google earth engine contributors. Boundary digitised from
-                        Survey of India reference; carbon layers derived in Google Earth Engine.
-                    </p>
-                </div>
-
-                <div class="card panel">
-                    <h3>Carbon distribution</h3>
-                    <p class="panel-sub">Share of total stock by pool (tCO2e)</p>
-                    <div class="chart-box">
-                        <canvas id="carbonChart" width="300" height="300"></canvas>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+<section id="map-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Uttarkashi on the map</h2>
+      <p>The district boundary comes from OpenStreetMap. Switch between satellite and street views, and click a marker for details.</p>
     </div>
+    <div class="card map-card">
+      <div id="map" role="img" aria-label="Map of Uttarkashi district with the pilot area"></div>
+      <p class="caption">Satellite: Esri World Imagery. Street map: © OpenStreetMap contributors. The pilot extent is indicative and is redrawn when you change the area in the estimator.</p>
+    </div>
+  </div>
 </section>
 
-<!-- ============ CALCULATOR ============ -->
-<section id="calculator" style="padding-top:12px">
-    <div class="wrap">
-        <div class="card calc-card">
-            <div>
-                <h2>Carbon estimator</h2>
-                <p class="hint">
-                    Enter a land area in hectares to estimate potential credits.
-                    We use a conservative factor of 5 tCO2e per hectare per year for
-                    regenerating broadleaf forest at this elevation, and a reference
-                    price of $10 per credit.
-                </p>
-            </div>
-            <div>
-                <div class="calc-form">
-                    <input type="number" id="hectares" min="1" step="1" placeholder="Enter hectares" />
-                    <button onclick="calculateCarbon()" class="btn btn-primary">Calculate</button>
-                </div>
-                <p class="calc-result" id="calc-result">Results update the dashboard above.</p>
-            </div>
-        </div>
+<section id="calculator" style="padding-top:0">
+  <div class="wrap">
+    <div class="card calc-card">
+      <h2 style="font-size:24px">Carbon estimator</h2>
+      <p class="calc-note">Change any value and the dashboard and the report below update immediately. The factor is fixed at 5 tCO2e per hectare per year for regenerating broadleaf forest at this elevation. Buffer and revenue share are working assumptions, not verified figures.</p>
+      <div class="calc-grid">
+        <div class="field"><label for="in-ha">Area (hectares)</label><input type="number" id="in-ha" min="1" step="1" value="100"></div>
+        <div class="field"><label for="in-price">Price per credit (USD)</label><input type="number" id="in-price" min="0" step="0.5" value="10"></div>
+        <div class="field"><label for="in-buffer">Permanence buffer (%)</label><input type="number" id="in-buffer" min="0" max="90" step="1" value="20"></div>
+        <div class="field"><label for="in-share">Van Panchayat share (%)</label><input type="number" id="in-share" min="0" max="100" step="1" value="60"></div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><h3>Area mapped</h3><p><span data-k="ha"></span> ha</p></div>
+        <div class="card stat"><h3>Net credits per year</h3><p><span data-k="net"></span> tCO2e</p></div>
+        <div class="card stat"><h3>Estimated revenue per year</h3><p class="accent">$<span data-k="rev"></span></p></div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ============ REPORT ============ -->
-<section id="report" style="padding-top:12px">
-    <div class="wrap">
-        <div class="card report-card">
-            <h2 style="font-size:24px;margin-bottom:8px">Generate a project report</h2>
-            <p style="color:var(--muted);font-size:15px;max-width:66ch">
-                Confirm the project location before exporting. The PDF contains the mapped
-                area, the carbon estimate, the pool-wise distribution and the site map.
-            </p>
-
-            <div class="report-grid">
-                <div class="field">
-                    <label for="country">Country</label>
-                    <select id="country" onchange="syncRegion()">
-                        <option value="India" selected>India</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="state">State</label>
-                    <select id="state" onchange="syncRegion()">
-                        <option value="Uttarakhand" selected>Uttarakhand</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="district">District</label>
-                    <select id="district" onchange="syncRegion()">
-                        <option value="Uttarkashi" selected>Uttarkashi</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="report-footer">
-                <p>
-                    Reports are generated in the browser. No project data leaves this page
-                    unless you choose to share it with us.
-                </p>
-                <button onclick="generatePDF()" class="btn btn-primary">Download report (PDF)</button>
-            </div>
-        </div>
+<section id="reports" style="padding-top:12px">
+  <div class="wrap">
+    <div class="report-bar">
+      <div class="section-head" style="margin:0">
+        <h2>Carbon credit assessment report</h2>
+        <p>A five-page A4 report built from the values above. Download it as a PDF, or use your browser’s print dialog.</p>
+      </div>
+      <button class="btn btn-primary" id="pdf-btn">Download report (PDF)</button>
     </div>
+
+    <div class="report-scroll">
+    <div id="report">
+
+      <!-- Page 1: cover -->
+      <section class="rpage cover" data-nochrome>
+        <div class="brand-mark">HCL</div>
+        <p class="eyebrow">Carbon credit assessment report</p>
+        <h1>Forest carbon potential of the Uttarkashi pilot area</h1>
+        <p class="lede">A baseline estimate of removals, credits and revenue for forest land managed by Van Panchayats in Uttarkashi District, Uttarakhand.</p>
+        <div class="stats" style="margin-bottom:36px">
+          <div class="card stat"><h3>Project area</h3><p><span data-k="ha"></span> ha</p></div>
+          <div class="card stat"><h3>Net credits per year</h3><p><span data-k="net"></span></p></div>
+          <div class="card stat"><h3>Revenue per year</h3><p>$<span data-k="rev"></span></p></div>
+        </div>
+        <table class="tbl kv">
+          <tr><td>Project</td><td>Uttarkashi forest carbon pilot</td></tr>
+          <tr><td>Location</td><td>Uttarkashi District, Uttarakhand, India</td></tr>
+          <tr><td>Prepared by</td><td>Himalayan Carbon Labs</td></tr>
+          <tr><td>Report date</td><td data-k="date"></td></tr>
+          <tr><td>Report ID</td><td data-k="rid"></td></tr>
+          <tr><td>Status</td><td>Draft v0.1 · estimate before third-party verification</td></tr>
+        </table>
+      </section>
+
+      <!-- Page 2: project area -->
+      <section class="rpage">
+        <h2>1. Project area</h2>
+        <p>The pilot sits close to Uttarkashi town, on the Bhagirathi river in the Western Himalaya. The map below shows the indicative project extent over satellite imagery. Its size follows the area entered in the estimator.</p>
+        <div id="reportMap"></div>
+        <p class="caption">Imagery © Esri, Maxar, Earthstar Geographics. Boundary line: pilot extent (indicative).</p>
+        <table class="tbl kv">
+          <tr><td>Project extent</td><td><span data-k="ha"></span> hectares</td></tr>
+          <tr><td>Reference point</td><td>Uttarkashi town, 30.727° N, 78.435° E</td></tr>
+          <tr><td>Elevation band</td><td>1,150 – 3,600 m</td></tr>
+          <tr><td>Forest type</td><td>Oak and deodar, mixed broadleaf</td></tr>
+          <tr><td>Earth observation</td><td>Sentinel-2 surface reflectance, 10 m</td></tr>
+          <tr><td>Land managers</td><td>Van Panchayat forest committees</td></tr>
+        </table>
+      </section>
+
+      <!-- Page 3: methodology -->
+      <section class="rpage">
+        <h2>2. Methodology and carbon pools</h2>
+        <p>Removals are estimated per hectare and then split across four carbon pools. Satellite layers give the wide view; permanent plots anchor it to measurements on the ground.</p>
+        <div class="two">
+          <div class="cbox"><canvas id="poolChart"></canvas></div>
+          <table class="tbl"><thead><tr><th>Pool</th><th class="r">Share</th><th class="r">tCO2e / yr</th></tr></thead><tbody id="poolRows"></tbody></table>
+        </div>
+        <h3>How the estimate is made</h3>
+        <ol class="steps">
+          <li><strong>Earth observation.</strong> Sentinel-2 imagery, Hansen forest cover change and ICESat-2 canopy height are processed in Google Earth Engine into biomass layers.</li>
+          <li><strong>Field verification.</strong> Permanent plots are re-measured every two years: diameter, height, litter and soil organic carbon.</li>
+          <li><strong>Cross-check.</strong> Plot values are compared with the remote sensing estimate, and large gaps are investigated before credits are counted.</li>
+          <li><strong>Conversion.</strong> A conservative factor of 5 tCO2e per hectare per year is applied, then the permanence buffer is deducted.</li>
+        </ol>
+        <p class="callout">Pool shares (43% above-ground, 15% below-ground, 33% soil, 9% deadwood and litter) come from the pilot’s working split and will be replaced with plot-measured values after the next field round.</p>
+      </section>
+
+      <!-- Page 4: credit estimate -->
+      <section class="rpage">
+        <h2>3. Credit and revenue estimate</h2>
+        <table class="tbl">
+          <thead><tr><th>Item</th><th class="r">Value</th></tr></thead>
+          <tr><td>Project area</td><td class="r"><span data-k="ha"></span> ha</td></tr>
+          <tr><td>Sequestration factor</td><td class="r">5 tCO2e / ha / yr</td></tr>
+          <tr><td>Gross removals per year</td><td class="r"><span data-k="gross"></span> tCO2e</td></tr>
+          <tr><td>Permanence buffer</td><td class="r"><span data-k="buf"></span>%</td></tr>
+          <tr class="total"><td>Net credits per year</td><td class="r"><span data-k="net"></span></td></tr>
+          <tr><td>Reference price</td><td class="r">$<span data-k="price"></span> per credit</td></tr>
+          <tr class="total"><td>Revenue per year</td><td class="r">$<span data-k="rev"></span></td></tr>
+          <tr><td>Van Panchayat share (<span data-k="share"></span>%)</td><td class="r">$<span data-k="comm"></span> per year</td></tr>
+          <tr><td>Net credits over 10 years</td><td class="r"><span data-k="cum"></span></td></tr>
+          <tr><td>Revenue over 10 years</td><td class="r">$<span data-k="rev10"></span></td></tr>
+        </table>
+        <h3>Cumulative net credits</h3>
+        <div class="cbox wide"><canvas id="projChart"></canvas></div>
+        <h3>Price sensitivity</h3>
+        <table class="tbl"><thead><tr><th>Price per credit</th><th class="r">Revenue per year</th><th class="r">Revenue over 10 years</th></tr></thead><tbody id="sensRows"></tbody></table>
+      </section>
+
+      <!-- Page 5: risks and next steps -->
+      <section class="rpage">
+        <h2>4. Risks, monitoring and next steps</h2>
+        <table class="tbl">
+          <thead><tr><th>Risk</th><th>Why it matters here</th><th>How it is handled</th></tr></thead>
+          <tr><td>Permanence</td><td>Forest fire and landslides can release stored carbon.</td><td>Buffer pool held back from every sale.</td></tr>
+          <tr><td>Baseline error</td><td>Steep terrain and cloud cover reduce satellite accuracy.</td><td>Plot cross-checks every two years.</td></tr>
+          <tr><td>Leakage</td><td>Grazing and fuelwood use may shift to nearby forest.</td><td>Agreements with the Van Panchayat on use zones.</td></tr>
+          <tr><td>Price</td><td>Credit prices vary by standard and buyer.</td><td>Sensitivity shown on page 4; no price is guaranteed.</td></tr>
+        </table>
+        <h3>Next steps</h3>
+        <ol class="steps">
+          <li>Confirm the project boundary with the Van Panchayat and record it in a signed agreement.</li>
+          <li>Complete the first permanent-plot round and replace the working pool split.</li>
+          <li>Choose a carbon standard and appoint an outside verifier.</li>
+          <li>Publish the benefit-sharing rules so every household can read them.</li>
+        </ol>
+        <p class="callout">This report is an estimate prepared for planning. Figures are not verified credits and must not be sold or claimed as offsets until a recognised standard has validated them.</p>
+        <h3>Contact</h3>
+        <p>Himalayan Carbon Labs, Block B, Government Institute of Technology Baun, Uttarkashi, Uttarakhand 249193<br>businessutkarsh22@gmail.com · +91 9453756580</p>
+      </section>
+
+    </div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
 <section id="about">
-    <div class="wrap">
-        <div class="section-head">
-            <h2>About the work</h2>
-            <p>
-                We work with forest committees, project developers and research partners across Uttarakhand. We work with forest committees, project developers and research partners across Uttarakhand.
-                
-            </p>
-        </div>
-
-        <div class="about-grid">
-            <div class="card about-item">
-                <h3>Earth observation</h3>
-                <p>
-                    Sentinel-2 surface reflectance, Hansen forest cover change and
-                    ICESat-2 canopy height are processed in Google Earth Engine to
-                    produce district-level biomass layers at 10 m resolution.
-                </p>
-            </div>
-            <div class="card about-item">
-                <h3>Field verification</h3>
-                <p>
-                    Permanent plots are re-measured every two years. Diameter, height,
-                    litter and soil organic carbon are recorded with local field
-                    assistants and cross-checked against the remote sensing estimate.
-                </p>
-            </div>
-            <div class="card about-item">
-                <h3>Community benefit</h3>
-                <p>
-                    Carbon revenue is shared with the Van Panchayat that manages the
-                    land. Our role is to keep the measurement honest and the paperwork
-                    simple enough to be audited by an outside verifier.
-                </p>
-            </div>
-        </div>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>About the work</h2>
+      <p>We work with forest committees, project developers and research partners across Uttarakhand.</p>
     </div>
+    <div class="about-grid">
+      <div class="card about-item"><h3>Earth observation</h3><p>Sentinel-2 surface reflectance, Hansen forest cover change and ICESat-2 canopy height are processed in Google Earth Engine to produce district-level biomass layers at 10 m resolution.</p></div>
+      <div class="card about-item"><h3>Field verification</h3><p>Permanent plots are re-measured every two years. Diameter, height, litter and soil organic carbon are recorded with local field assistants and cross-checked against the remote sensing estimate.</p></div>
+      <div class="card about-item"><h3>Community benefit</h3><p>Carbon revenue is shared with the Van Panchayat that manages the land. Our role is to keep the measurement honest and the paperwork simple enough to be audited by an outside verifier.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
 <section id="contact" class="contact-band">
-    <div class="wrap">
-        <div class="section-head">
-            <h2>Contact</h2>
-            <p>We work with forest committees, project developers and research partners across Uttarakhand.</p>
-        </div>
-
-        <div class="contact-grid">
-            <div>
-                <h4>Office</h4>
-                <p>
-                    Himalayan Carbon Labs<br />
-                    Block B, Government Institute of Technology Baun Uttarkashi<br />
-                    Uttarkashi, Uttarakhand,<br />
-                    India 249193
-                </p>
-            </div>
-            <div>
-                <h4>Correspondence</h4>
-                <p>
-                    <a href="mailto:businessutkarsh22@gmail.com">businessutkarsh22@gmail.com</a><br />
-                    +91 9453756580
-                </p>
-            </div>
-            <div>
-                <h4>Office hours</h4>
-                <p>
-                    Monday-Friday<br />
-                    9:30 am – 5:30 pm IST<br />
-                    Field visits by appointment
-                </p>
-            </div>
-        </div>
+  <div class="wrap">
+    <div class="section-head"><h2>Contact</h2><p>We work with forest committees, project developers and research partners across Uttarakhand.</p></div>
+    <div class="contact-grid">
+      <div><h4>Office</h4><p>Himalayan Carbon Labs<br>Block B, Government Institute of Technology Baun Uttarkashi<br>Uttarkashi, Uttarakhand,<br>India 249193</p></div>
+      <div><h4>Correspondence</h4><p><a href="mailto:businessutkarsh22@gmail.com">businessutkarsh22@gmail.com</a><br>+91 9453756580</p></div>
+      <div><h4>Office hours</h4><p>Monday-Friday<br>9:30 am – 5:30 pm IST<br>Field visits by appointment</p></div>
     </div>
+  </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
-    <div class="wrap footer-inner">
-        <span>©2026 Himalayan Carbon Labs. All rights reserved.</span>
-        <span>
-            <a href="#home">Home</a> &nbsp;·&nbsp;
-            <a href="#about">About</a> &nbsp;·&nbsp;
-            <a href="#calculator">Calculator</a> &nbsp;·&nbsp;
-            <a href="#contact">Contact</a>
-        </span>
-    </div>
+  <div class="wrap footer-inner">
+    <span>©2026 Himalayan Carbon Labs. All rights reserved.</span>
+    <span><a href="#home">Home</a> &nbsp;·&nbsp; <a href="#map-section">Map</a> &nbsp;·&nbsp; <a href="#calculator">Estimator</a> &nbsp;·&nbsp; <a href="#reports">Report</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></span>
+  </div>
 </footer>
 
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
