@@ -303,11 +303,7 @@ Useful places to start: Earth Engine scripts, field data forms, translating the 
 ## 15. Contact
 
 **Himalayan Carbon Labs**
-Block B, Government Institute of Technology Baun, Uttarkashi, Uttarakhand 249193, India
 Email: businessutkarsh22@gmail.com
 Phone: +91 9453756580
-Office hours: Monday to Friday, 9:30 am to 5:30 pm IST. Field visits by appointment.
-
-**Licence:** not yet chosen. Add a `LICENSE` file (for example MIT or Apache-2.0 for code, and CC BY for documentation and data) before accepting outside contributions.
 
 © 2026 Himalayan Carbon Labs
