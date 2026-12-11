@@ -304,6 +304,5 @@ Useful places to start: Earth Engine scripts, field data forms, translating the 
 
 **Himalayan Carbon Labs**
 Email: businessutkarsh22@gmail.com
-Phone: +91 9453756580
 
 © 2026 Himalayan Carbon Labs
