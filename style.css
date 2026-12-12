@@ -329,7 +329,7 @@ section {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 24px;
-  display: none;
+
 }
 #report {
   width: 794px;
