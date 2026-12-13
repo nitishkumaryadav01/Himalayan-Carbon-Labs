@@ -2,7 +2,6 @@ from flask import Flask
 from flask_cors import CORS
 from routes.health import health_bp
 from routes.pilot_areas import pilot_bp
-
 from routes.carbon import carbon_bp
 
 app = Flask(__name__)
