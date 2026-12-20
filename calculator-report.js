@@ -24,9 +24,6 @@ function calculateCarbon() {
     alert(`Success! ${hectares} Hectares can generate ${credits} Carbon Credits.`);
 }
 
-// 2. PDF Report Generation Logic
-function generatePDF() {
-    const element = document.getElementById('dashboard-content');
 
     // PDF Settings
     const opt = {
